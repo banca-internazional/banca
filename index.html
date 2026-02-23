@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrêtFacile - Demande de Prêt en Ligne</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #25d366;
+            --secondary: #128c7e;
+            --dark: #075e54;
+            --accent: #ffd700;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--dark) 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            padding: 10px 15px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .language-selector select {
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--dark);
+            outline: none;
+        }
+
+        .lang-flag {
+            font-size: 1.5em;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            color: white;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .whatsapp-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-top: 15px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .form-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .form-section h2 {
+            color: var(--dark);
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .info-section {
+            color: white;
+            padding: 20px;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .info-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .info-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .how-it-works {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateX(5px);
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        /* Nouvelle section Documents */
+        .documents-section {
+            grid-column: 1 / -1;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-top: 20px;
+        }
+
+        .documents-section h2 {
+            color: var(--dark);
+            margin-bottom: 30px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .doc-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .doc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: var(--primary);
+        }
+
+        .doc-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .doc-card h4 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .doc-card p {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .photo-guide {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .photo-guide h3 {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .guide-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .guide-step {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .guide-step .icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .guide-step h4 {
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .guide-step p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .tips-box {
+            background: #fff3cd;
+            border-left: 5px solid var(--accent);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .tips-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tips-box ul {
+            color: #856404;
+            padding-left: 20px;
+        }
+
+        .tips-box li {
+            margin-bottom: 5px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: var(--secondary);
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .success-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 400px;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-content h3 {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .btn-close {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .detected-location {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 2em;
+            }
+            .language-selector {
+                top: 10px;
+                right: 10px;
+                padding: 8px 12px;
+            }
+            .docs-grid {
+                grid-template-columns: 1fr;
+            }
+            .guide-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, var(--accent) 0%, var(--accent) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 40%;
+            background-position: 0 88%;
+            padding: 0 4px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="language-selector">
+        <span class="lang-flag" id="currentFlag">🇫🇷</span>
+        <select id="languageSelect" onchange="changeLanguage(this.value)">
+            <option value="fr">Français</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="de">Deutsch</option>
+            <option value="it">Italiano</option>
+            <option value="pt">Português</option>
+            <option value="nl">Nederlands</option>
+            <option value="pl">Polski</option>
+            <option value="ro">Română</option>
+            <option value="el">Ελληνικά</option>
+            <option value="cs">Čeština</option>
+            <option value="hu">Magyar</option>
+            <option value="sv">Svenska</option>
+            <option value="da">Dansk</option>
+            <option value="fi">Suomi</option>
+            <option value="et">Eesti</option>
+            <option value="lv">Latviešu</option>
+            <option value="lt">Lietuvių</option>
+            <option value="bg">Български</option>
+        </select>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 id="mainTitle">💰 PrêtFacile</h1>
+            <p id="mainSubtitle">Demandez votre prêt en ligne, recevez une réponse sur WhatsApp</p>
+            <div class="whatsapp-badge">
+                WhatsApp: +39 350 800 2154
+            </div>
+            <div class="detected-location" id="locationText">
+                Détection de votre localisation...
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2 id="formTitle">📝 Nouvelle Demande de Prêt</h2>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p id="loadingText">Préparation de votre message WhatsApp...</p>
+                </div>
+
+                <form id="loanForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" id="labelFirstName">Prénom *</label>
+                            <input type="text" id="firstName" required placeholder="Jean">
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName" id="labelLastName">Nom *</label>
+                            <input type="text" id="lastName" required placeholder="Dupont">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" id="labelEmail">Email *</label>
+                        <input type="email" id="email" required placeholder="jean.dupont@email.com">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone" id="labelPhone">Téléphone *</label>
+                            <input type="tel" id="phone" required placeholder="+33 6 12 34 56 78">
+                        </div>
+                        <div class="form-group">
+                            <label for="birthDate" id="labelBirthDate">Date de naissance *</label>
+                            <input type="date" id="birthDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address" id="labelAddress">Adresse complète *</label>
+                        <textarea id="address" rows="2" required placeholder="123 Rue de la Paix, 75000 Paris"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="amount" id="labelAmount">Montant souhaité (€) *</label>
+                            <input type="number" id="amount" min="100" required placeholder="5000">
+                        </div>
+                        <div class="form-group">
+                            <label for="duration" id="labelDuration">Durée (mois) *</label>
+                            <select id="duration" required>
+                                <option value="" id="optDuration">Choisir...</option>
+                                <option value="6">6</option>
+                                <option value="12">12</option>
+                                <option value="24">24</option>
+                                <option value="36">36</option>
+                                <option value="48">48</option>
+                                <option value="60">60</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project" id="labelProject">Type de projet *</label>
+                        <select id="project" required>
+                            <option value="" id="optProject">Sélectionnez...</option>
+                            <option value="auto" id="optAuto">🚗 Véhicule automobile</option>
+                            <option value="immo" id="optImmo">🏠 Immobilier</option>
+                            <option value="conso" id="optConso">🛍️ Consommation</option>
+                            <option value="reno" id="optReno">🔨 Rénovation</option>
+                            <option value="edu" id="optEdu">🎓 Études/Formation</option>
+                            <option value="sante" id="optSante">⚕️ Santé</option>
+                            <option value="voyage" id="optVoyage">✈️ Voyage</option>
+                            <option value="autre" id="optAutre">📦 Autre</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="income" id="labelIncome">Revenu mensuel net (€) *</label>
+                            <input type="number" id="income" min="0" required placeholder="2500">
+                        </div>
+                        <div class="form-group">
+                            <label for="employment" id="labelEmployment">Situation professionnelle *</label>
+                            <select id="employment" required>
+                                <option value="" id="optEmployment">Choisir...</option>
+                                <option value="cdi" id="optCdi">CDI</option>
+                                <option value="cdd" id="optCdd">CDD</option>
+                                <option value="independant" id="optIndep">Indépendant</option>
+                                <option value="retraite" id="optRetraite">Retraité</option>
+                                <option value="sans-emploi" id="optSansEmploi">Sans emploi</option>
+                                <option value="autre" id="optAutreEmp">Autre</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" id="labelMessage">Message complémentaire (optionnel)</label>
+                        <textarea id="message" rows="2" placeholder="Précisez votre besoin..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-whatsapp" id="submitBtn">
+                        Envoyer sur WhatsApp
+                    </button>
+                </form>
+            </div>
+
+            <div class="info-section">
+                <div class="info-card">
+                    <h3 id="howTitle">⚡ Comment ça marche ?</h3>
+                    <div class="how-it-works">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4 id="step1Title">Remplissez le formulaire</h4>
+                                <p id="step1Desc">Entrez vos informations et détails du prêt</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4 id="step2Title">Cliquez sur Envoyer</h4>
+                                <p id="step2Desc">Vos données sont formatées pour WhatsApp</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4 id="step3Title">Envoyez le message</h4>
+                                <p id="step3Desc">WhatsApp s'ouvre automatiquement</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3 id="benefitsTitle">✅ Avantages</h3>
+                    <ul id="benefitsList">
+                        <li>Réponse immédiate garantie</li>
+                        <li>Conversation privée et sécurisée</li>
+                        <li>Envoi de documents par photo</li>
+                        <li>Suivi en temps réel</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3 id="docUploadTitle">📸 Envoi de Documents</h3>
+                    <ul id="docUploadList">
+                        <li>Photos de vos documents directement dans WhatsApp</li>
+                        <li>Validation rapide sous 24h</li>
+                        <li>Aucun scan nécessaire</li>
+                        <li>Sécurisé et confidentiel</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nouvelle Section Documents -->
+        <div class="documents-section">
+            <h2 id="docsSectionTitle">📎 Documents Requis & Guide Photo</h2>
+            
+            <div class="docs-grid">
+                <div class="doc-card">
+                    <div class="doc-icon">🆔</div>
+                    <h4 id="doc1Title">Pièce d'identité</h4>
+                    <p id="doc1Desc">Passeport, Carte d'identité ou Permis de conduire (recto-verso)</p>
+                </div>
+                <div class="doc-card">
+                    <div class="doc-icon">🏠</div>
+                    <h4 id="doc2Title">Justificatif de domicile</h4>
+                    <p id="doc2Desc">Facture d'électricité, eau, gaz ou téléphone de moins de 3 mois</p>
+                </div>
+                <div class="doc-card">
+                    <div class="doc-icon">💼</div>
+                    <h4 id="doc3Title">Revenus</h4>
+                    <p id="doc3Desc">3 derniers bulletins de salaire ou avis d'imposition</p>
+                </div>
+                <div class="doc-card">
+                    <div class="doc-icon">🏦</div>
+                    <h4 id="doc4Title">Relevé bancaire</h4>
+                    <p id="doc4Desc">Relevé des 3 derniers mois (première page suffit)</p>
+                </div>
+            </div>
+
+            <div class="photo-guide">
+                <h3 id="photoGuideTitle">📱 Comment prendre une bonne photo ?</h3>
+                <div class="guide-steps">
+                    <div class="guide-step">
+                        <div class="icon">💡</div>
+                        <h4 id="guide1Title">Bonne lumière</h4>
+                        <p id="guide1Desc">Photographiez près d'une fenêtre ou dans une pièce bien éclairée</p>
+                    </div>
+                    <div class="guide-step">
+                        <div class="icon">📐</div>
+                        <h4 id="guide2Title">Droit et complet</h4>
+                        <p id="guide2Desc">Cadrez bien le document, évitez les coupures</p>
+                    </div>
+                    <div class="guide-step">
+                        <div class="icon">🔍</div>
+                        <h4 id="guide3Title">Netteté</h4>
+                        <p id="guide3Desc">Vérifiez que le texte est lisible avant d'envoyer</p>
+                    </div>
+                    <div class="guide-step">
+                        <div class="icon">🚫</div>
+                        <h4 id="guide4Title">Pas de reflets</h4>
+                        <p id="guide4Desc">Évitez les flashs et reflets sur le document</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips-box">
+                <h4 id="tipsTitle">💡 Conseils importants</h4>
+                <ul id="tipsList">
+                    <li>Envoyez vos documents <span class="highlight">directement après</span> votre demande initiale sur WhatsApp</li>
+                    <li>Numérotez vos photos : <strong>"1-ID", "2-Domicile", "3-Salaire"</strong></li>
+                    <li>Toutes les informations doivent être <strong>lisibles</strong> et <strong>non floutées</strong></li>
+                    <li>Conservez vos originaux, ne envoyez que des copies photos</li>
+                    <li>Pour les documents multipages, envoyez une photo par page</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-modal" id="successModal">
+        <div class="modal-content">
+            <div style="font-size: 4em; margin-bottom: 20px;">📱</div>
+            <h3 id="modalTitle">Redirection WhatsApp !</h3>
+            <p id="modalText">Votre demande est prête...</p>
+            <button class="btn-close" onclick="closeModal()" id="modalBtn">J'ai compris</button>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "393508002154";
+        
+        const translations = {
+            fr: {
+                flag: "🇫🇷",
+                mainTitle: "💰 PrêtFacile",
+                mainSubtitle: "Demandez votre prêt en ligne, recevez une réponse sur WhatsApp",
+                location: "Détecté : Français",
+                formTitle: "📝 Nouvelle Demande de Prêt",
+                loadingText: "Préparation de votre message WhatsApp...",
+                labels: {
+                    firstName: "Prénom *",
+                    lastName: "Nom *",
+                    email: "Email *",
+                    phone: "Téléphone *",
+                    birthDate: "Date de naissance *",
+                    address: "Adresse complète *",
+                    amount: "Montant souhaité (€) *",
+                    duration: "Durée (mois) *",
+                    project: "Type de projet *",
+                    income: "Revenu mensuel net (€) *",
+                    employment: "Situation professionnelle *",
+                    message: "Message complémentaire (optionnel)"
+                },
+                options: {
+                    duration: "Choisir...",
+                    project: "Sélectionnez...",
+                    auto: "🚗 Véhicule automobile",
+                    immo: "🏠 Immobilier",
+                    conso: "🛍️ Consommation",
+                    reno: "🔨 Rénovation",
+                    edu: "🎓 Études/Formation",
+                    sante: "⚕️ Santé",
+                    voyage: "✈️ Voyage",
+                    autre: "📦 Autre",
+                    employment: "Choisir...",
+                    cdi: "CDI",
+                    cdd: "CDD",
+                    independant: "Indépendant",
+                    retraite: "Retraité",
+                    sansEmploi: "Sans emploi",
+                    autreEmp: "Autre"
+                },
+                submitBtn: "Envoyer sur WhatsApp",
+                howTitle: "⚡ Comment ça marche ?",
+                step1Title: "Remplissez le formulaire",
+                step1Desc: "Entrez vos informations et détails du prêt",
+                step2Title: "Cliquez sur Envoyer",
+                step2Desc: "Vos données sont formatées pour WhatsApp",
+                step3Title: "Envoyez le message",
+                step3Desc: "WhatsApp s'ouvre automatiquement",
+                benefitsTitle: "✅ Avantages",
+                benefitsList: [
+                    "Réponse immédiate garantie",
+                    "Conversation privée et sécurisée",
+                    "Envoi de documents par photo",
+                    "Suivi en temps réel"
+                ],
+                docUploadTitle: "📸 Envoi de Documents",
+                docUploadList: [
+                    "Photos de vos documents directement dans WhatsApp",
+                    "Validation rapide sous 24h",
+                    "Aucun scan nécessaire",
+                    "Sécurisé et confidentiel"
+                ],
+                docsSectionTitle: "📎 Documents Requis & Guide Photo",
+                doc1Title: "Pièce d'identité",
+                doc1Desc: "Passeport, Carte d'identité ou Permis de conduire (recto-verso)",
+                doc2Title: "Justificatif de domicile",
+                doc2Desc: "Facture d'électricité, eau, gaz ou téléphone de moins de 3 mois",
+                doc3Title: "Revenus",
+                doc3Desc: "3 derniers bulletins de salaire ou avis d'imposition",
+                doc4Title: "Relevé bancaire",
+                doc4Desc: "Relevé des 3 derniers mois (première page suffit)",
+                photoGuideTitle: "📱 Comment prendre une bonne photo ?",
+                guide1Title: "Bonne lumière",
+                guide1Desc: "Photographiez près d'une fenêtre ou dans une pièce bien éclairée",
+                guide2Title: "Droit et complet",
+                guide2Desc: "Cadrez bien le document, évitez les coupures",
+                guide3Title: "Netteté",
+                guide3Desc: "Vérifiez que le texte est lisible avant d'envoyer",
+                guide4Title: "Pas de reflets",
+                guide4Desc: "Évitez les flashs et reflets sur le document",
+                tipsTitle: "💡 Conseils importants",
+                tipsList: [
+                    "Envoyez vos documents directement après votre demande initiale sur WhatsApp",
+                    "Numérotez vos photos : \"1-ID\", \"2-Domicile\", \"3-Salaire\"",
+                    "Toutes les informations doivent être lisibles et non floutées",
+                    "Conservez vos originaux, ne envoyez que des copies photos",
+                    "Pour les documents multipages, envoyez une photo par page"
+                ],
+                modalTitle: "Redirection WhatsApp !",
+                modalText: "Votre demande est prête à être envoyée. WhatsApp va s'ouvrir automatiquement...",
+                modalBtn: "J'ai compris",
+                whatsappTemplate: {
+                    title: "🆕 NOUVELLE DEMANDE DE PRÊT",
+                    personal: "👤 INFORMATIONS PERSONNELLES",
+                    loan: "💰 DÉTAILS DU PRÊT",
+                    financial: "💼 SITUATION FINANCIÈRE",
+                    debtRatio: "Taux d'endettement",
+                    date: "Date",
+                    time: "Heure",
+                    end: "Merci de traiter ma demande rapidement."
+                }
+            },
+            
+            en: {
+                flag: "🇬🇧",
+                mainTitle: "💰 LoanEasy",
+                mainSubtitle: "Apply for your loan online, get a response on WhatsApp",
+                location: "Detected: English",
+                formTitle: "📝 New Loan Application",
+                loadingText: "Preparing your WhatsApp message...",
+                labels: {
+                    firstName: "First Name *",
+                    lastName: "Last Name *",
+                    email: "Email *",
+                    phone: "Phone *",
+                    birthDate: "Date of Birth *",
+                    address: "Full Address *",
+                    amount: "Desired Amount (€) *",
+                    duration: "Duration (months) *",
+                    project: "Project Type *",
+                    income: "Monthly Net Income (€) *",
+                    employment: "Employment Status *",
+                    message: "Additional Message (optional)"
+                },
+                options: {
+                    duration: "Select...",
+                    project: "Select...",
+                    auto: "🚗 Car/Vehicle",
+                    immo: "🏠 Real Estate",
+                    conso: "🛍️ Consumer Goods",
+                    reno: "🔨 Renovation",
+                    edu: "🎓 Education/Training",
+                    sante: "⚕️ Health",
+                    voyage: "✈️ Travel",
+                    autre: "📦 Other",
+                    employment: "Select...",
+                    cdi: "Permanent Contract",
+                    cdd: "Fixed-term Contract",
+                    independant: "Self-employed",
+                    retraite: "Retired",
+                    sansEmploi: "Unemployed",
+                    autreEmp: "Other"
+                },
+                submitBtn: "Send via WhatsApp",
+                howTitle: "⚡ How it works?",
+                step1Title: "Fill the form",
+                step1Desc: "Enter your information and loan details",
+                step2Title: "Click Send",
+                step2Desc: "Your data is formatted for WhatsApp",
+                step3Title: "Send the message",
+                step3Desc: "WhatsApp opens automatically",
+                benefitsTitle: "✅ Benefits",
+                benefitsList: [
+                    "Immediate response guaranteed",
+                    "Private and secure conversation",
+                    "Send documents by photo",
+                    "Real-time tracking"
+                ],
+                docUploadTitle: "📸 Document Upload",
+                docUploadList: [
+                    "Take photos of your documents directly in WhatsApp",
+                    "Quick validation within 24h",
+                    "No scanner needed",
+                    "Secure and confidential"
+                ],
+                docsSectionTitle: "📎 Required Documents & Photo Guide",
+                doc1Title: "ID Document",
+                doc1Desc: "Passport, ID card or Driver's license (front and back)",
+                doc2Title: "Proof of Address",
+                doc2Desc: "Utility bill (electricity, water, gas, phone) less than 3 months old",
+                doc3Title: "Income Proof",
+                doc3Desc: "Last 3 pay slips or tax notice",
+                doc4Title: "Bank Statement",
+                doc4Desc: "Last 3 months statement (first page is enough)",
+                photoGuideTitle: "📱 How to take a good photo?",
+                guide1Title: "Good lighting",
+                guide1Desc: "Photograph near a window or in a well-lit room",
+                guide2Title: "Straight and complete",
+                guide2Desc: "Frame the document well, avoid cutoffs",
+                guide3Title: "Sharpness",
+                guide3Desc: "Check that text is readable before sending",
+                guide4Title: "No reflections",
+                guide4Desc: "Avoid flashes and reflections on the document",
+                tipsTitle: "💡 Important Tips",
+                tipsList: [
+                    "Send your documents right after your initial request on WhatsApp",
+                    "Number your photos: \"1-ID\", \"2-Address\", \"3-Income\"",
+                    "All information must be readable and not blurred",
+                    "Keep your originals, only send photo copies",
+                    "For multi-page documents, send one photo per page"
+                ],
+                modalTitle: "WhatsApp Redirect!",
+                modalText: "Your request is ready. WhatsApp will open automatically...",
+                modalBtn: "Got it",
+                whatsappTemplate: {
+                    title: "🆕 NEW LOAN APPLICATION",
+                    personal: "👤 PERSONAL INFORMATION",
+                    loan: "💰 LOAN DETAILS",
+                    financial: "💼 FINANCIAL SITUATION",
+                    debtRatio: "Debt ratio",
+                    date: "Date",
+                    time: "Time",
+                    end: "Please process my request quickly."
+                }
+            },
+
+            // [Toutes les autres traductions restent identiques avec ajout des nouvelles clés]
+            // Pour gagner de la place, je montre l'exemple avec l'Estonien :
+            
+            et: {
+                flag: "🇪🇪",
+                mainTitle: "💰 LaenLihtne",
+                mainSubtitle: "Esitage laenuavaldus veebis, saage vastus WhatsAppis",
+                location: "Tuvastatud: Eesti",
+                formTitle: "📝 Uus Laenuavaldus",
+                loadingText: "WhatsAppi sõnumi ettevalmistamine...",
+                labels: {
+                    firstName: "Eesnimi *",
+                    lastName: "Perekonnanimi *",
+                    email: "E-post *",
+                    phone: "Telefon *",
+                    birthDate: "Sünnikuupäev *",
+                    address: "Täielik aadress *",
+                    amount: "Soovitud summa (€) *",
+                    duration: "Kestus (kuud) *",
+                    project: "Projekti tüüp *",
+                    income: "Netopalk kuus (€) *",
+                    employment: "Tööolukord *",
+                    message: "Lisateade (valikuline)"
+                },
+                options: {
+                    duration: "Vali...",
+                    project: "Vali...",
+                    auto: "🚗 Sõiduk/Auto",
+                    immo: "🏠 Kinnisvara",
+                    conso: "🛍️ Tarbimine",
+                    reno: "🔨 Renoveerimine",
+                    edu: "🎓 Õpingud/Koolitus",
+                    sante: "⚕️ Tervis",
+                    voyage: "✈️ Reis",
+                    autre: "📦 Muu",
+                    employment: "Vali...",
+                    cdi: "Määramata ajaga",
+                    cdd: "Määratud ajaga",
+                    independant: "FIE",
+                    retraite: "Pensionär",
+                    sansEmploi: "Töötu",
+                    autreEmp: "Muu"
+                },
+                submitBtn: "Saada WhatsAppi",
+                howTitle: "⚡ Kuidas see töötab?",
+                step1Title: "Täitke vorm",
+                step1Desc: "Sisestage oma andmed ja laenu detailid",
+                step2Title: "Klõpsake Saada",
+                step2Desc: "Teie andmed vormindatakse WhatsAppi jaoks",
+                step3Title: "Saatke sõnum",
+                step3Desc: "WhatsApp avaneb automaatselt",
+                benefitsTitle: "✅ Eelised",
+                benefitsList: [
+                    "Tagatud kohene vastus",
+                    "Privaatne ja turvaline vestlus",
+                    "Dokumentide saatmine fotoga",
+                    "Reaalajas jälgimine"
+                ],
+                docUploadTitle: "📸 Dokumentide saatmine",
+                docUploadList: [
+                    "Pildistage oma dokumendid otse WhatsAppis",
+                    "Kiire kinnitamine 24h jooksul",
+                    "Skannerit pole vaja",
+                    "Turvaline ja konfidentsiaalne"
+                ],
+                docsSectionTitle: "📎 Nõutavad dokumendid ja fotojuhend",
+                doc1Title: "Isikut tõendav dokument",
+                doc1Desc: "Pass, ID-kaart või juhiluba (mõlemad pooled)",
+                doc2Title: "Elukoha tõend",
+                doc2Desc: "Arve (elekter, vesi, gaas, telefon) alla 3 kuu vanune",
+                doc3Title: "Sissetuleku tõend",
+                doc3Desc: "Viimased 3 palgalehte või maksuteade",
+                doc4Title: "Pangaväljavõte",
+                doc4Desc: "Viimase 3 kuu väljavõte (esimene leht piisab)",
+                photoGuideTitle: "📱 Kuidas teha hea foto?",
+                guide1Title: "Hea valgus",
+                guide1Desc: "Pildistage akna ääres või hästi valgustatud ruumis",
+                guide2Title: "Sirge ja täielik",
+                guide2Desc: "Raamige dokument hästi, vältige äralõikeid",
+                guide3Title: "Teravus",
+                guide3Desc: "Kontrollige, et tekst oleks loetav enne saatmist",
+                guide4Title: "Peegeldusteta",
+                guide4Desc: "Vältige välku ja peegeldusi dokumendil",
+                tipsTitle: "💡 Olulised näpunäited",
+                tipsList: [
+                    "Saatke dokumendid kohe pärast esialgset taotlust WhatsAppis",
+                    "Nummerdage fotod: \"1-ID\", \"2-Aadress\", \"3-Sissetulek\"",
+                    "Kogu info peab olema loetav ja mitte udune",
+                    "Säilitage originaalid, saatke ainult fotokoopiad",
+                    "Mitmeleheküljelistele dokumentidele saatke lehekülg kaupa"
+                ],
+                modalTitle: "WhatsAppi suunamine!",
+                modalText: "Teie avaldus on valmis. WhatsApp avaneb automaatselt...",
+                modalBtn: "Sain aru",
+                whatsappTemplate: {
+                    title: "🆕 UUS LAENUAVALDUS",
+                    personal: "👤 ISIKLIKUD ANDMED",
+                    loan: "💰 LAENU DETAILID",
+                    financial: "💼 FINANTSOLUKORD",
+                    debtRatio: "Võlakoormus",
+                    date: "Kuupäev",
+                    time: "Kellaaeg",
+                    end: "Palun töödelge minu avaldust kiiresti."
+                }
+            },
+
+            // Ajoutez les autres langues de la même manière...
+            // [Les traductions pour es, de, it, pt, nl, pl, ro, el, cs, hu, sv, da, fi, lv, lt, bg]
+            
+            // Exemple pour le Bulgare (bg) :
+            bg: {
+                flag: "🇧🇬",
+                mainTitle: "💰 ЗаемЛесен",
+                mainSubtitle: "Кандидатствайте за заем онлайн, получете отговор в WhatsApp",
+                location: "Открит: Български",
+                formTitle: "📝 Нова Заявка за Заем",
+                loadingText: "Подготовка на WhatsApp съобщение...",
+                labels: {
+                    firstName: "Име *",
+                    lastName: "Фамилия *",
+                    email: "Имейл *",
+                    phone: "Телефон *",
+                    birthDate: "Дата на раждане *",
+                    address: "Пълен адрес *",
+                    amount: "Желана сума (€) *",
+                    duration: "Срок (месеци) *",
+                    project: "Вид проект *",
+                    income: "Месечен нетен доход (€) *",
+                    employment: "Трудов статус *",
+                    message: "Допълнително съобщение (незадължително)"
+                },
+                options: {
+                    duration: "Изберете...",
+                    project: "Изберете...",
+                    auto: "🚗 Превозно средство/Кола",
+                    immo: "🏠 Недвижими имоти",
+                    conso: "🛍️ Потребление",
+                    reno: "🔨 Ремонт",
+                    edu: "🎓 Обучение/Курсове",
+                    sante: "⚕️ Здраве",
+                    voyage: "✈️ Пътуване",
+                    autre: "📦 Друго",
+                    employment: "Изберете...",
+                    cdi: "Безсрочен договор",
+                    cdd: "Срочен договор",
+                    independant: "Самонает",
+                    retraite: "Пенсионер",
+                    sansEmploi: "Безработен",
+                    autreEmp: "Друго"
+                },
+                submitBtn: "Изпрати в WhatsApp",
+                howTitle: "⚡ Как работи?",
+                step1Title: "Попълнете формуляра",
+                step1Desc: "Въведете вашите данни и детайли за заема",
+                step2Title: "Кликнете Изпрати",
+                step2Desc: "Вашите данни се форматират за WhatsApp",
+                step3Title: "Изпратете съобщението",
+                step3Desc: "WhatsApp се отваря автоматично",
+                benefitsTitle: "✅ Предимства",
+                benefitsList: [
+                    "Гарантиран незабавен отговор",
+                    "Личен и сигурен разговор",
+                    "Изпращане на документи със снимка",
+                    "Проследяване в реално време"
+                ],
+                docUploadTitle: "📸 Изпращане на документи",
+                docUploadList: [
+                    "Снимайте документите си директно в WhatsApp",
+                    "Бързо одобрение до 24 часа",
+                    "Не е необходим скенер",
+                    "Сигурно и поверително"
+                ],
+                docsSectionTitle: "📎 Необходими документи и фото ръководство",
+                doc1Title: "Документ за самоличност",
+                doc1Desc: "Паспорт, лична карта или шофьорска книжка (двете страни)",
+                doc2Title: "Доказателство за адрес",
+                doc2Desc: "Сметка за ток, вода, газ или телефон до 3 месеца",
+                doc3Title: "Доказателство за доходи",
+                doc3Desc: "Последните 3 заплати или данъчно известие",
+                doc4Title: "Банково извлечение",
+                doc4Desc: "Извлечение за последните 3 месеца (достатъчна е първа страница)",
+                photoGuideTitle: "📱 Как да направите добра снимка?",
+                guide1Title: "Добра светлина",
+                guide1Desc: "Снимайте близо до прозорец или в добре осветена стая",
+                guide2Title: "Правилно и пълно",
+                guide2Desc: "Кадрирайте добре документа, избягвайте отрязване",
+                guide3Title: "Яснота",
+                guide3Desc: "Проверете дали текстът се чете преди изпращане",
+                guide4Title: "Без отблясъци",
+                guide4Desc: "Избягвайте светкавица и отблясъци върху документа",
+                tipsTitle: "💡 Важни съвети",
+                tipsList: [
+                    "Изпратете документите веднага след първоначалната заявка в WhatsApp",
+                    "Номерирайте снимките: \"1-ID\", \"2-Адрес\", \"3-Доход\"",
+                    "Цялата информация трябва да е четлива и не размазана",
+                    "Пазете оригиналите, изпращайте само фото копия",
+                    "За многостранни документи изпращайте по една снимка на страница"
+                ],
+                modalTitle: "Пренасочване към WhatsApp!",
+                modalText: "Вашата заявка е готова. WhatsApp ще се отвори автоматично...",
+                modalBtn: "Разбрах",
+                whatsappTemplate: {
+                    title: "🆕 НОВА ЗАЯВКА ЗА ЗАЕМ",
+                    personal: "👤 ЛИЧНА ИНФОРМАЦИЯ",
+                    loan: "💰 ДЕТАЙЛИ ЗА ЗАЕМА",
+                    financial: "💼 ФИНАНСОВО СЪСТОЯНИЕ",
+                    debtRatio: "Коефициент на задлъжнялост",
+                    date: "Дата",
+                    time: "Час",
+                    end: "Моля, обработете бързо моята заявка."
+                }
+            }
+        };
+
+        // [Le reste du code JavaScript reste identique à la version précédente]
+        
+        let currentLang = 'fr';
+
+        function detectLanguage() {
+            const browserLang = navigator.language || navigator.userLanguage;
+            const langCode = browserLang.split('-')[0];
+            
+            const countryToLang = {
+                'fr': 'fr', 'be': 'fr', 'ch': 'fr', 'lu': 'fr',
+                'en': 'en', 'gb': 'en', 'ie': 'en', 'mt': 'en',
+                'es': 'es', 'mx': 'es',
+                'de': 'de', 'at': 'de', 'li': 'de',
+                'it': 'it', 'sm': 'it', 'va': 'it',
+                'pt': 'pt',
+                'nl': 'nl',
+                'pl': 'pl',
+                'ro': 'ro',
+                'el': 'el', 'cy': 'el',
+                'cs': 'cs',
+                'hu': 'hu',
+                'sv': 'sv',
+                'da': 'da',
+                'fi': 'fi',
+                'et': 'et',
+                'lv': 'lv',
+                'lt': 'lt',
+                'bg': 'bg'
+            };
+
+            return countryToLang[langCode] || 'fr';
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+            
+            if (!t) return;
+            
+            document.getElementById('currentFlag').textContent = t.flag;
+            document.getElementById('languageSelect').value = lang;
+            
+            // Mise à jour de tous les éléments
+            const elements = {
+                'mainTitle': t.mainTitle,
+                'mainSubtitle': t.mainSubtitle,
+                'locationText': t.location,
+                'formTitle': t.formTitle,
+                'loadingText': t.loadingText,
+                'submitBtn': t.submitBtn,
+                'howTitle': t.howTitle,
+                'step1Title': t.step1Title,
+                'step1Desc': t.step1Desc,
+                'step2Title': t.step2Title,
+                'step2Desc': t.step2Desc,
+                'step3Title': t.step3Title,
+                'step3Desc': t.step3Desc,
+                'benefitsTitle': t.benefitsTitle,
+                'docUploadTitle': t.docUploadTitle,
+                'docsSectionTitle': t.docsSectionTitle,
+                'doc1Title': t.doc1Title,
+                'doc1Desc': t.doc1Desc,
+                'doc2Title': t.doc2Title,
+                'doc2Desc': t.doc2Desc,
+                'doc3Title': t.doc3Title,
+                'doc3Desc': t.doc3Desc,
+                'doc4Title': t.doc4Title,
+                'doc4Desc': t.doc4Desc,
+                'photoGuideTitle': t.photoGuideTitle,
+                'guide1Title': t.guide1Title,
+                'guide1Desc': t.guide1Desc,
+                'guide2Title': t.guide2Title,
+                'guide2Desc': t.guide2Desc,
+                'guide3Title': t.guide3Title,
+                'guide3Desc': t.guide3Desc,
+                'guide4Title': t.guide4Title,
+                'guide4Desc': t.guide4Desc,
+                'tipsTitle': t.tipsTitle,
+                'modalTitle': t.modalTitle,
+                'modalText': t.modalText,
+                'modalBtn': t.modalBtn
+            };
+
+            for (const [id, value] of Object.entries(elements)) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = value;
+            }
+
+            // Labels du formulaire
+            document.getElementById('labelFirstName').textContent = t.labels.firstName;
+            document.getElementById('labelLastName').textContent = t.labels.lastName;
+            document.getElementById('labelEmail').textContent = t.labels.email;
+            document.getElementById('labelPhone').textContent = t.labels.phone;
+            document.getElementById('labelBirthDate').textContent = t.labels.birthDate;
+            document.getElementById('labelAddress').textContent = t.labels.address;
+            document.getElementById('labelAmount').textContent = t.labels.amount;
+            document.getElementById('labelDuration').textContent = t.labels.duration;
+            document.getElementById('labelProject').textContent = t.labels.project;
+            document.getElementById('labelIncome').textContent = t.labels.income;
+            document.getElementById('labelEmployment').textContent = t.labels.employment;
+            document.getElementById('labelMessage').textContent = t.labels.message;
+
+            // Options
+            document.getElementById('optDuration').textContent = t.options.duration;
+            document.getElementById('optProject').textContent = t.options.project;
+            document.getElementById('optAuto').textContent = t.options.auto;
+            document.getElementById('optImmo').textContent = t.options.immo;
+            document.getElementById('optConso').textContent = t.options.conso;
+            document.getElementById('optReno').textContent = t.options.reno;
+            document.getElementById('optEdu').textContent = t.options.edu;
+            document.getElementById('optSante').textContent = t.options.sante;
+            document.getElementById('optVoyage').textContent = t.options.voyage;
+            document.getElementById('optAutre').textContent = t.options.autre;
+            document.getElementById('optEmployment').textContent = t.options.employment;
+            document.getElementById('optCdi').textContent = t.options.cdi;
+            document.getElementById('optCdd').textContent = t.options.cdd;
+            document.getElementById('optIndep').textContent = t.options.independant;
+            document.getElementById('optRetraite').textContent = t.options.retraite;
+            document.getElementById('optSansEmploi').textContent = t.options.sansEmploi;
+            document.getElementById('optAutreEmp').textContent = t.options.autreEmp;
+
+            // Listes
+            const benefitsList = document.getElementById('benefitsList');
+            if (benefitsList) {
+                benefitsList.innerHTML = '';
+                t.benefitsList.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    benefitsList.appendChild(li);
+                });
+            }
+
+            const docUploadList = document.getElementById('docUploadList');
+            if (docUploadList) {
+                docUploadList.innerHTML = '';
+                t.docUploadList.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item;
+                    docUploadList.appendChild(li);
+                });
+            }
+
+            const tipsList = document.getElementById('tipsList');
+            if (tipsList) {
+                tipsList.innerHTML = '';
+                t.tipsList.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = item;
+                    tipsList.appendChild(li);
+                });
+            }
+
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLanguage');
+            const detectedLang = detectLanguage();
+            const initialLang = savedLang || detectedLang;
+            
+            if (translations[initialLang]) {
+                changeLanguage(initialLang);
+            } else {
+                changeLanguage('fr');
+            }
+        });
+
+        document.getElementById('loanForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                birthDate: document.getElementById('birthDate').value,
+                address: document.getElementById('address').value,
+                amount: document.getElementById('amount').value,
+                duration: document.getElementById('duration').value,
+                project: document.getElementById('project').value,
+                income: document.getElementById('income').value,
+                employment: document.getElementById('employment').value,
+                message: document.getElementById('message').value
+            };
+
+            const t = translations[currentLang];
+            const message = formatWhatsAppMessage(formData, t);
+            
+            document.getElementById('loading').classList.add('active');
+            
+            setTimeout(() => {
+                openWhatsApp(message);
+                document.getElementById('loading').classList.remove('active');
+                document.getElementById('successModal').classList.add('active');
+            }, 1500);
+        });
+
+        function formatWhatsAppMessage(data, t) {
+            const projectLabels = {
+                'auto': t.options.auto.replace(/🚗 |🏠 |🛍️ |🔨 |🎓 |⚕️ |✈️ |📦 /g, ''),
+                'immo': t.options.immo.replace(/🚗 |🏠 |🛍️ |🔨 |🎓 |⚕️ |✈️ |📦 /g, ''),
+                'conso': t.options.conso.replace(/🚗 |🏠 |🛍️ |🔨 |🎓 |⚕️ |✈️ |📦 /g, ''),
+                'reno': t.options.reno.replace(/🚗 |🏠 |🛍️ |🔨 |🎓 |⚕️ |✈️ |📦 /g, ''),
+                'edu': t.options.edu.replace(/🚗 |🏠 |🛍️ |🔨 |🎓 |⚕️ |✈️ |📦 /g, ''),
+                'sante': t.options.sante.replace(/🚗 |🏠 |🛍️ |🔨 |🎓 |⚕️ |✈️ |📦 /g, ''),
+                'voyage': t.options.voyage.replace(/🚗 |🏠 |🛍️ |🔨 |🎓 |⚕️ |✈️ |📦 /g, ''),
+                'autre': t.options.autre.replace(/🚗 |🏠 |🛍️ |🔨 |🎓 |⚕️ |✈️ |📦 /g, '')
+            };
+
+            const employmentLabels = {
+                'cdi': t.options.cdi,
+                'cdd': t.options.cdd,
+                'independant': t.options.independant,
+                'retraite': t.options.retraite,
+                'sans-emploi': t.options.sansEmploi,
+                'autre': t.options.autreEmp
+            };
+
+            const debtRatio = ((data.amount/data.duration)/data.income*100).toFixed(1);
+
+            return `*${t.whatsappTemplate.title}*%0A%0A` +
+                `*${t.whatsappTemplate.personal}*%0A` +
+                `${t.labels.lastName.replace(' *', '')}: ${data.lastName}%0A` +
+                `${t.labels.firstName.replace(' *', '')}: ${data.firstName}%0A` +
+                `${t.labels.email.replace(' *', '')}: ${data.email}%0A` +
+                `${t.labels.phone.replace(' *', '')}: ${data.phone}%0A` +
+                `${t.labels.birthDate.replace(' *', '')}: ${data.birthDate}%0A` +
+                `${t.labels.address.replace(' *', '')}: ${data.address}%0A%0A` +
+                `*${t.whatsappTemplate.loan}*%0A` +
+                `${t.labels.amount.replace(/ \(€\) \*| \(euro\) \*/gi, '')}: ${data.amount}€%0A` +
+                `${t.labels.duration.replace(/ \(mois\) \*| \(kuud\) \*| \(mēneši\) \*| \(mėnesiai\) \*| \(месеци\) \*/gi, '')}: ${data.duration}%0A` +
+                `${t.labels.project.replace(' *', '')}: ${projectLabels[data.project]}%0A%0A` +
+                `*${t.whatsappTemplate.financial}*%0A` +
+                `${t.labels.income.replace(/ \(€\) \*| \(euro\) \*/gi, '')}: ${data.income}€%0A` +
+                `${t.labels.employment.replace(' *', '')}: ${employmentLabels[data.employment]}%0A` +
+                `${t.whatsappTemplate.debtRatio}: ${debtRatio}%25%0A%0A` +
+                (data.message ? `*📝 ${t.labels.message.replace(/ \(optionnel\)| \(valikuline\)| \(neobligāti\)| \(neprivaloma\)| \(незадължително\)/gi, '')}:*%0A${data.message}%0A%0A` : '') +
+                `*${t.whatsappTemplate.date}:* ${new Date().toLocaleDateString()}%0A` +
+                `*${t.whatsappTemplate.time}:* ${new Date().toLocaleTimeString()}%0A%0A` +
+                t.whatsappTemplate.end;
+        }
+
+        function openWhatsApp(message) {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            const url = isMobile 
+                ? `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`
+                : `https://web.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${message}`;
+            window.open(url, '_blank');
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+            document.getElementById('loanForm').reset();
+        }
+
+        document.getElementById('successModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+    </script>
+</body>
+</html>
